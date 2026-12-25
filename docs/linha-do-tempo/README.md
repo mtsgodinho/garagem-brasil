@@ -144,6 +144,8 @@ Não substituir imagens antigas: criar arquivos numerados para cada novo marco.
 | 126 | 25/12/2026 | banco saldos e pix final | Captura Linux / revisão 0.12.0 | [Imagem](imagens/126-banco-saldos-e-pix-final.png) |
 | 127 | 25/12/2026 | centro do bairro mapa final | Captura Linux / revisão 0.12.0 | [Imagem](imagens/127-centro-do-bairro-mapa-final.png) |
 
+| 128 | 25/12/2026 | foto da garagem gravada pelo executável exportado | Linux release / 0.12.0 | [Imagem](imagens/128-foto-do-executavel-exportado-012.png) |
+
 ## Registro relatado pelo usuário
 
 Em 30/10/2026, o usuário enviou no chat uma captura mostrando a primeira execução no Windows, antes da correção das faces laterais. A imagem permanece no histórico da conversa; o arquivo original não está disponível no sistema de arquivos deste ambiente e não foi incluído nesta pasta. Não confundir a captura Linux acima com a captura Windows do usuário.
@@ -199,10 +201,12 @@ O usuário mostrou o modo foto na pista no Windows e definiu objetivo futuro de 
 
 O registro 107 foi gravado pelo modo foto da versão Linux exportada, durante o teste do executável, com cor e rodas de teste.
 
-**Total arquivado: 127 capturas.**
+**Total arquivado: 128 capturas.**
 
 ## Bairro Aurora — primeira prévia 0.12.0
 
 Registros 108–123: menu/cidade, mapa, trabalhos, banco e loja, lixeira cheia/esvaziada, passageiro e pagamento, largada e resultado, extrato e retorno à oficina. Capturas reais Godot/OpenGL no Linux. A sequência de resultado da corrida usa posições/tempos preparados para inspecionar a interface; não documenta uma volta conduzida por um jogador. Abertura da versão 0.10.0 no Windows foi confirmada pela captura enviada pelo usuário em 25/12/2026; o arquivo original permanece no chat, sem cópia local disponível. As prévias mantêm o primeiro traçado dos meios-fios; a passagem pelas interseções foi refinada em seguida.
 
 Registros 124–127 preservam o refinamento das interseções, prédios, transporte de sacos na coleta leve e saldos na tela do banco.
+
+Registro 128: PNG real do modo foto no executável Linux exportado 0.12.0, com pintura/rodas de teste. O teste headless do mesmo exportado validou cidade, movimento, entrega com pagamento salvo e retorno; o teste OpenGL validou pista, personalização, retorno e fotografia.

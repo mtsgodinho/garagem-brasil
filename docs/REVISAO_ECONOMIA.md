@@ -44,4 +44,6 @@ Este é um protótipo offline. Não há servidor de economia nem proteção cont
 
 Missões ativas, posição, passageiros e lixo são estado da sessão; voltar à oficina encerra o serviço. Não há caminhada, caminhão de lixo, tráfego civil, passageiros animados ou corrida com adversários. Preços e prêmios são iniciais e ainda precisam de equilíbrio no uso real.
 
-A primeira publicação desta branch é para revisão do código. A inspeção gráfica, o pacote exportado final e a aceitação no Windows precisam ser confirmados antes de declarar a entrega completa.
+A inspeção OpenGL foi concluída e o pacote Windows 0.12.0 foi gerado. O executável Linux exportado passou em testes de cidade, movimento, serviço/pagamento salvo e retorno, além de fotografia em OpenGL. O ZIP Windows passou em integridade ZIP/SHA-256 e estrutura PE x64 com recursos embutidos. Execução e aceitação no Windows continuam pendentes do teste do usuário.
+
+Uma premiação pendente por falha de armazenamento deve ser resolvida pela opção de tentar gravar novamente antes de encerrar a sessão. Atividades da sessão não são retomadas ao reabrir; esse é um ponto para evoluir na revisão de recuperação após falha.

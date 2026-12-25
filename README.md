@@ -182,3 +182,5 @@ Validação 0.10.0: testes de menu/configurações, oficina, preparação, nitro
 Para gerar as exportações, execute `python3 tools/build-release.py`. O instalador obtém templates oficiais fixados na versão e verifica SHA-512; builds ficam em `builds/` e o ZIP Windows e SHA-256 em `releases/`.
 
 Exportação 0.10.0: ZIP Windows x64 verificado (PE x64, recursos embutidos, integridade ZIP e SHA-256). Versão Linux release executada com sucesso em modo headless e OpenGL: menu, carro personalizado, direção, retorno e PNG sem interface. O EXE Windows não foi executado neste ambiente.
+
+Validação 0.12.0: 90 verificações novas de economia/cidade mais as regressões anteriores; reabertura financeira em processos independentes; testes do executável Linux exportado em headless e OpenGL. ZIP Windows íntegro com SHA-256 em releases. A execução da 0.12.0 no Windows precisa do teste do usuário. Antes de migrar, faça uma cópia de `%APPDATA%\Godot\app_userdata\Garagem Brasil`.
