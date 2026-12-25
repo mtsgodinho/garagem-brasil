@@ -18,12 +18,14 @@ def run(command):
     if result.returncode or re.search(r'(?m)^(ERROR:|SCRIPT ERROR:)',result.stdout):
         print(result.stdout[-18000:]); raise SystemExit(f'Build failed: {command} (exit={result.returncode})')
     print('PASS:', ' '.join(command[:4]),flush=True)
+run([sys.executable,'tools/setup-godot.py'])
+GODOT='/workspace/.runtime/tooling/Godot_v4.6.3-stable_linux.x86_64'
 run([sys.executable,'tools/setup-export-templates.py'])
-run(['godot','--headless','--path','.', '--editor','--import'])
+run([GODOT,'--headless','--path','.', '--editor','--import'])
 run([sys.executable,'tools/verify-cloud.py'])
 for platform,path in [('Windows Desktop','builds/windows/GaragemBrasil.exe'),('Linux Test','builds/linux/GaragemBrasil.x86_64')]:
     (ROOT/path).parent.mkdir(parents=True,exist_ok=True)
-    run(['godot','--headless','--path','.', '--export-release',platform,path])
+    run([GODOT,'--headless','--path','.', '--export-release',platform,path])
 exe=ROOT/'builds/windows/GaragemBrasil.exe'
 data=exe.read_bytes()
 assert data[:2]==b'MZ'
@@ -34,7 +36,40 @@ version=re.search(r'config/version="([^"]+)"',(ROOT/'project.godot').read_text()
 folder=ROOT/'releases'
 folder.mkdir(exist_ok=True)
 archive=folder/f'GaragemBrasil-{version}-Windows-x64.zip'
-readme=f'''GARAGEM BRASIL {version} - WINDOWS x64\n\n1. Extraia todo o ZIP.\n2. Abra GaragemBrasil.exe. Nao precisa instalar Godot ou Blender.\n3. No menu: Garagem para personalizar, Jogar para a pista, Configuracoes para qualidade/tela/volume.\n\nControles: W acelera, S freia/re, A/D viram, Espaco freio de mao.\nSHIFT usa nitro instalado na aba Desempenho. C alterna camera, ESC abre menu, R reposiciona.\nReparar (parado) recupera estado e nitro; na garagem use Desempenho > Reparar.\nP abre modo foto, F12 fotografa.\n\nSeus saves e fotos ficam em %APPDATA%\\Godot\\app_userdata\\Garagem Brasil.\nEsta exportacao foi gerada no Linux. A execucao no Windows precisa do teste do usuario.\nExecutavel sem assinatura digital.\n\nO projeto e um prototipo. Corridas com adversarios, cidade e dinheiro estao planejadas, ainda nao implementadas.\n'''
+readme=f'''GARAGEM BRASIL {version} - WINDOWS x64
+
+1. Faca uma copia de seguranca da pasta de saves antes do primeiro teste.
+2. Extraia todo o ZIP e abra GaragemBrasil.exe. Nao precisa de Godot ou Blender.
+3. Escolha Jogar - mundo aberto para entrar no Bairro Aurora.
+
+PRIMEIRO TESTE
+J abre trabalhos. Escolha Entregador, siga o marcador amarelo e pare junto ao local.
+E retira a encomenda; siga ao novo destino, pare e pressione E para receber no banco.
+B abre banco/PIX simulado; depositos e saques exigem parar no banco.
+L abre loja; compre/instale junto a oficina. M amplia o mapa.
+Lixeiro: recolha as seis lixeiras e descarregue na reciclagem para receber.
+
+CONTROLES
+W acelera, S freia/re, A/D viram, Espaco freio de mao, SHIFT nitro instalado.
+E interage parado, C alterna camera, ESC pausa, P modo foto, F12 fotografa.
+R chama guincho e encerra servico/corrida; motor zerado recebe assistencia basica 35%.
+Reparo e recarga completos sao pagos. Corrida de rua custa R$ 200 e paga R$ 900.
+
+SAVES 0.10
+Saves anteriores sao lidos. Pecas ja instaladas sao reconhecidas na primeira migracao.
+Copie antes esta pasta inteira: %APPDATA%\\Godot\\app_userdata\\Garagem Brasil
+O perfil financeiro novo fica em cidade/profile.json; save visual e fotos continuam separados.
+Saldo, inventario, equipamento, condicao e recorde sao salvos. Servico ativo nao e retomado.
+Para voltar a 0.10 e depois testar migracao novamente, use a copia da pasta completa.
+
+LIMITACOES
+Primeiro bairro aberto offline; interacoes pelo carro. Sem caminhada, trafego civil,
+caminhao de lixo ou adversarios. Empregos e crimes sao missoes ficticias simplificadas.
+PIX e dinheiro existem somente no jogo. Esta nao e uma cidade completa.
+Exportacao gerada e testada no Linux; execucao Windows precisa do teste do usuario.
+Executavel sem assinatura digital.
+'''
+
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
     z.write(exe,'GaragemBrasil.exe')
     z.writestr('LEIA-ME.txt',readme)

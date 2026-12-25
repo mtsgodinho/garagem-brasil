@@ -1,17 +1,31 @@
 # Garagem Brasil
 
-Protótipo 0.10.0 em **Godot 4.6.3 / GDScript**, renderer **Compatibility**.
+Protótipo 0.12.0 em **Godot 4.6.3 / GDScript**, renderer **Compatibility**.
 A garagem e a personalização foram aprovadas pelo usuário no Windows. O usuário confirmou o salvamento e pediu mais semelhança com fotos reais. Esta entrega adiciona **oficina equipada, preparação do motor, nitro, danos, reparo, menu e configurações**, preservando personalizações e saves. O objetivo futuro é correr pela cidade e comprar peças com prêmios das corridas.
 
 ## Jogar no Windows
 
-1. Na pasta [releases](releases/), baixe **GaragemBrasil-0.10.0-Windows-x64.zip**.
+1. Na pasta [releases](releases/), baixe **GaragemBrasil-0.12.0-Windows-x64.zip**.
 2. Extraia o ZIP inteiro e abra **GaragemBrasil.exe**. Não precisa instalar Godot ou Blender.
-3. Escolha **Garagem • personalizar** para ver a oficina ou **Jogar • testar carro** para dirigir.
+3. Escolha **Jogar • mundo aberto** para entrar no Bairro Aurora, **Garagem • personalizar** para ver a oficina ou **Pista de testes** para treino livre.
 
 Exportação x64 com recursos embutidos, sem assinatura digital. O pacote foi gerado no Linux; sua execução no Windows ainda precisa do teste do usuário. A versão Linux exportada é usada nos testes locais. Não apagar saves ao atualizar.
 
 Para editar o projeto, instale [Godot 4.6.3 Standard](https://godotengine.org/download/archive/4.6.3-stable/), extraia o código-fonte, importe **project.godot** e pressione **F5**. **F6** com `garage.tscn` abre a garagem diretamente.
+
+## Novidade 0.12.0 — Bairro Aurora, economia e empregos
+
+Primeiro bairro aberto de aproximadamente 600 × 600 m: ruas, prédios, praça, oficina, banco, mapa e objetivos. Você joga no carro atual. **J** abre empregos; **E**, parado junto ao marcador amarelo, coleta, embarca ou entrega; **M** amplia o mapa. **B** abre banco/PIX e **L** a loja. A tecla **R** chama o guincho e encerra a atividade; **ESC** pausa.
+
+O jogador começa com **R$ 250 em espécie e R$ 1.500 no banco**. Depósitos e saques exigem parar no banco; PIX é simulado para contas dos serviços do bairro. Saldo, peças, equipamento, condição e pagamentos ficam no perfil financeiro local, separado do save visual. Peças da 0.10 são reconhecidas na primeira migração.
+
+Trabalhos: entregador, motorista de aplicativo e lixeiro recebem no banco. A coleta leve usa o carro: esvazie seis lixeiras e descarregue na reciclagem. Sacos somem ao coletar e reaparecem com o tempo. Há missões fictícias de tráfico/roubo com pagamento em espécie e atenção policial. A viatura faz patrulha/perseguição básica e pode aplicar multa.
+
+A corrida de rua exige **R$ 200 em espécie**, começa na oficina, conta 3/2/1 e pede oito checkpoints em ordem. Paga R$ 900 ao concluir e salva o melhor tempo. É contra o relógio, ainda sem adversários. Painéis e modo foto congelam a simulação.
+
+Preparações e nitro são comprados na loja, com inventário persistente. Reparo e recarga são pagos; assistência básica do guincho restaura 35% quando o motor zera, sem recarregar nitro. Pintura e acessórios visuais continuam livres no estúdio.
+
+Confira [regras, preços, arquitetura, testes e limitações](docs/REVISAO_ECONOMIA.md). Esta é uma primeira área aberta, com objetos/personagens simplificados; ainda sem caminhada, tráfego civil, caminhão de lixo ou interiores comerciais. Serviços ativos e posição não são retomados ao reabrir; saldo, peças e recorde são preservados.
 
 ## Novidades 0.10.0 — oficina, desempenho, nitro e reparo
 
@@ -23,7 +37,7 @@ Colisões com barreiras causam danos conforme a força do impacto: reduzem desem
 
 Menu principal com acesso à garagem, pista, configurações e saída. Configurações persistem resolução, tela cheia, qualidade e volume geral. Alterações de tela têm confirmação de 15 segundos; sem confirmar, o jogo restaura a configuração anterior.
 
-Preparações e serviços estão gratuitos no protótipo. **Corridas, cidade, dinheiro e compra de peças ainda são etapas futuras**, descritas em [próximas etapas de corrida](docs/CORRIDAS_E_OFICINA.md).
+Preparações e serviços estão gratuitos no protótipo. Esses recursos começaram a ser implementados na 0.12.0; consulte o status atual acima e a documentação de revisão.
 
 ## Novidade 0.8.0 — filtros, roncos e peças baixas
 

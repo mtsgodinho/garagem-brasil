@@ -21,7 +21,8 @@ func run() -> void:
 	for name in workshop.station_names:
 		var marker: Node3D = workshop.get_node(NodePath(name))
 		check(Vector2(marker.position.x,marker.position.z).length()>5,"Objetos fora da plataforma central")
-	garage.customization.nitro_enabled = true
+	garage.profile.data.inventory = ["engine_3","nitro"]
+	garage.profile.equip(0,true)
 	garage.enter_track()
 	await process_frame
 	var driver: CharacterBody3D = garage.track.driver
@@ -30,7 +31,7 @@ func run() -> void:
 	await frames(120)
 	var original_speed: float = driver.speed
 	driver.reset_vehicle()
-	garage.customization.performance_level = 3
+	garage.profile.equip(3,true)
 	check(is_equal_approx(driver.max_speed(),50),"Preparação competição aumenta limite a 180 km/h")
 	await frames(120)
 	check(driver.speed > original_speed,"Preparação aumenta aceleração real")

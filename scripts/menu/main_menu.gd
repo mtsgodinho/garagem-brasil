@@ -26,7 +26,8 @@ func _ready() -> void:
 	add_child(options)
 	build_menu()
 	show_menu()
-	if "--self-test" in OS.get_cmdline_user_args(): call_deferred("export_smoke_test")
+	if "--city-self-test" in OS.get_cmdline_user_args(): call_deferred("export_city_test")
+	elif "--self-test" in OS.get_cmdline_user_args(): call_deferred("export_smoke_test")
 
 func build_menu() -> void:
 	menu = CanvasLayer.new()
@@ -47,9 +48,9 @@ func build_menu() -> void:
 	title.add_theme_font_size_override("font_size",42)
 	column.add_child(title)
 	var subtitle := Label.new()
-	subtitle.text = "PROTÓTIPO 0.10.0 • GOL G3\nMonte seu carro. Teste na pista."
+	subtitle.text = "PROTÓTIPO 0.12.0 • GOL G3\nMonte seu carro. Viva o bairro."
 	column.add_child(subtitle)
-	for spec in [["Jogar • testar carro",play],["Garagem • personalizar",open_garage],["Configurações",func() -> void: options.open()],["Sair",func() -> void: garage.request_exit()]]:
+	for spec in [["Jogar • mundo aberto",play_city],["Pista de testes",play],["Garagem • personalizar",open_garage],["Configurações",func() -> void: options.open()],["Sair",func() -> void: garage.request_exit()]]:
 		var button := Button.new()
 		button.text = spec[0]
 		button.custom_minimum_size.y = 46
@@ -72,6 +73,13 @@ func open_garage() -> void:
 	garage.customization_ui.show()
 	garage.camera.set_process_input(true)
 	garage.camera.set_process_unhandled_input(true)
+
+func play_city() -> void:
+	garage.enter_track(true)
+	if garage.track != null:
+		state = "game"
+		menu.hide()
+	else: open_garage()
 
 func play() -> void:
 	garage.enter_track()
@@ -116,4 +124,35 @@ func export_smoke_test() -> void:
 		await get_tree().process_frame
 	show_menu()
 	print("PASS: EXPORTED_GAME menu, track, movement, customization and return")
+	garage.request_exit()
+
+func export_city_test() -> void:
+	play_city()
+	if garage.track == null:
+		push_error("CITY_EXPORT: city missing")
+		get_tree().quit(1)
+		return
+	var city: Node3D = garage.track
+	city.driver.manual_controls = true
+	city.driver.test_accelerate = true
+	for i in 120: await get_tree().physics_frame
+	if city.driver.position.z>227 or city.driver.speed<3:
+		push_error("CITY_EXPORT: city driving failed")
+		get_tree().quit(1)
+		return
+	city.driver.test_accelerate = false
+	city.driver.speed = 0
+	city.accept_job("delivery")
+	for target in [city.jobs.target(),Vector3(120,0,120)]:
+		city.driver.position = target+Vector3(0,.04,0)
+		city.last_position = city.driver.position
+		city.jobs.interact(city.driver.position,0)
+	if not city.jobs.active.is_empty() or garage.profile.data.bank<185000:
+		push_error("CITY_EXPORT: job/payment failed")
+		get_tree().quit(1)
+		return
+	garage.leave_track()
+	await get_tree().process_frame
+	show_menu()
+	print("PASS: EXPORTED_CITY city, driving, job, saved payment and garage")
 	garage.request_exit()

@@ -20,12 +20,19 @@ var engine_audio: AudioStreamPlayer
 var preview_engine := false
 var track: Node3D
 var photo: Node3D
+var profile_path := ""
+var profile: RefCounted
 var studio_environment: Environment
 
 func _ready() -> void:
 	store = SaveStore.new(save_path)
 	if persistence_enabled:
 		customization = store.load_customization()
+	profile = preload("res://scripts/economy/city_profile.gd").new()
+	if profile_path.is_empty(): profile_path = "user://cidade/profile.json" if save_path == "user://garagem/customization.json" else save_path.get_base_dir()+"/city-profile.json"
+	profile.file_path = profile_path
+	profile.enabled = persistence_enabled
+	profile.load_profile(customization)
 	get_tree().auto_accept_quit = false
 	save_timer = Timer.new()
 	save_timer.one_shot = true
@@ -139,6 +146,7 @@ func create_ui() -> void:
 	customization_ui = CustomizationPanel.new()
 	customization_ui.name = "CustomizationPanel"
 	add_child(customization_ui)
+	customization_ui.economy = profile
 	customization_ui.setup(customization)
 	customization_ui.customization_changed.connect(customization_changed)
 	customization_ui.restore_camera.connect(camera.reset_view)
@@ -169,6 +177,9 @@ func save_now() -> bool:
 	if not persistence_enabled:
 		return true
 	save_timer.stop()
+	if not profile.save_vehicle():
+		customization_ui.set_save_status(profile.message,true)
+		return false
 	var success: bool = store.save_customization(customization)
 	if success:
 		dirty = false
@@ -192,14 +203,15 @@ func request_exit() -> void:
 	if track != null:
 		track.driver.controls_enabled = false
 		track.driver.engine_audio.stop_sound()
-	await get_tree().create_timer(0.05).timeout
+	var drain_until := Time.get_ticks_msec()+150
+	while Time.get_ticks_msec()<drain_until: await get_tree().process_frame
 	get_tree().quit()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
 		request_exit()
 
-func enter_track() -> void:
+func enter_track(city_mode: bool = false) -> void:
 	if track != null or photo != null: return
 	if dirty and not save_now(): return
 	preview_engine = false
@@ -210,7 +222,8 @@ func enter_track() -> void:
 	customization_ui.hide()
 	camera.set_process_input(false)
 	camera.set_process_unhandled_input(false)
-	track = load("res://scripts/driving/test_track.gd").new()
+	track = load("res://scripts/city/open_city.gd" if city_mode else "res://scripts/driving/test_track.gd").new()
+	track.profile = profile
 	track.customization = customization
 	track.garage_requested.connect(leave_track)
 	track.photo_requested.connect(enter_photo)
@@ -227,6 +240,7 @@ func leave_track() -> void:
 	get_node("WorldEnvironment").environment = studio_environment
 	apply_customization()
 	customization_ui.refresh_condition()
+	if dirty: save_now()
 	visible = true
 	customization_ui.show()
 	camera.set_process_input(true)
@@ -255,7 +269,8 @@ func leave_photo() -> void:
 	photo = null
 	if track != null:
 		track.photo_mode = false
-		track.driver.controls_enabled = not track.paused
+		if track.has_method("sync_controls"): track.sync_controls()
+		else: track.driver.controls_enabled = not track.paused
 		track.hud.show()
 	else:
 		customization_ui.show()
@@ -282,10 +297,12 @@ func driving_changed() -> void:
 	customization_ui.refresh_condition()
 	if persistence_enabled:
 		dirty = true
-		if save_timer.is_stopped(): save_timer.start()
+		# Alterações da direção são gravadas em transações, retorno ou saída.
+		# O nitro não força gravações a cada 0,6 s.
 
 func repair_vehicle() -> void:
-	customization.vehicle_health = 100.0
-	customization.nitro_charge = 100.0
+	if not preload("res://scripts/economy/vehicle_service.gd").repair(profile,customization):
+		customization_ui.set_save_status(profile.message,true)
+		return
 	customization_changed()
 	customization_ui.refresh_condition()

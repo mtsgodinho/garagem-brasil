@@ -28,6 +28,8 @@ func run() -> void:
 	var ui: CanvasLayer = garage.customization_ui
 	var state: Resource = garage.customization
 	if mode in ["write","failure"]:
+		garage.profile.data.inventory = ["engine_1","engine_2","engine_3","nitro"]
+		ui.refresh_condition()
 		ui.body_picker.color = Color("b52c48")
 		ui.body_picker.color_changed.emit(ui.body_picker.color)
 		choose(ui.finish_option,2)

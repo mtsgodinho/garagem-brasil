@@ -51,6 +51,7 @@ var preview_check: CheckButton
 var front_option: OptionButton
 var rear_option: OptionButton
 var skirt_option: OptionButton
+var economy: RefCounted
 var performance_option: OptionButton
 var nitro_check: CheckButton
 var condition_label: Label
@@ -119,7 +120,7 @@ func build() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
-	var heading := label("GARAGEM BRASIL\nESTÚDIO 10 / OFICINA E CORRIDAS",22)
+	var heading := label("GARAGEM BRASIL\nESTÚDIO 12 / BAIRRO AURORA",22)
 	heading.position = Vector2(28,22)
 	root.add_child(heading)
 	var panel := PanelContainer.new()
@@ -223,6 +224,11 @@ func build() -> void:
 	row.add_child(quit)
 
 func changed() -> void:
+	if economy != null and not economy.equip(state.performance_level,state.nitro_enabled):
+		set_save_status(economy.message,true)
+		performance_option.select(state.performance_level)
+		nitro_check.set_pressed_no_signal(state.nitro_enabled)
+		return
 	customization_changed.emit()
 
 func build_paint(column: VBoxContainer) -> void:
@@ -491,6 +497,9 @@ func build_performance(column: VBoxContainer) -> void:
 	performance_option = exterior_option(column,"Preparação do motor",State.PREPARATIONS,"performance_level")
 	nitro_check = check_button(column,"Instalar nitro",state.nitro_enabled)
 	nitro_check.toggled.connect(func(enabled: bool) -> void:
+		if enabled and economy != null and "nitro" not in economy.data.inventory:
+			nitro_check.set_pressed_no_signal(false)
+			return
 		state.nitro_enabled = enabled
 		changed())
 	condition_label = label("")
@@ -501,8 +510,13 @@ func build_performance(column: VBoxContainer) -> void:
 	repair.custom_minimum_size.y = 38
 	repair.pressed.connect(func() -> void: repair_requested.emit())
 	column.add_child(repair)
-	note(column,"Preparações aumentam aceleração e velocidade. Na pista, segure SHIFT ao acelerar para usar nitro. Colisões reduzem o estado e o desempenho; em 0% o motor deixa de acelerar. Reparo e melhorias estão livres para teste nesta versão.")
+	note(column,"Preparações aumentam aceleração e velocidade. Na pista, segure SHIFT ao acelerar para usar nitro. Colisões reduzem o estado e o desempenho; em 0% o motor deixa de acelerar. Preparação e nitro exigem peças possuídas; compre na loja do bairro. Reparo é pago pelo banco.")
 
 func refresh_condition() -> void:
+	if economy != null and performance_option != null:
+		performance_option.select(state.performance_level)
+		if nitro_check != null: nitro_check.set_pressed_no_signal(state.nitro_enabled)
+		for level in performance_option.item_count: performance_option.set_item_disabled(level,not economy.owns_level(level))
+		if nitro_check != null: nitro_check.disabled = "nitro" not in economy.data.inventory
 	if condition_label != null:
 		condition_label.text = "Estado: %.0f%% • Nitro: %.0f%%" % [state.vehicle_health,state.nitro_charge]

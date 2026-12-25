@@ -2,6 +2,7 @@ extends CharacterBody3D
 signal vitals_changed
 ## Modelo cinemático de bicicleta com colisão e gravidade; condução arcade.
 const Car = preload("res://scripts/vehicles/placeholder_car.gd")
+var economy: RefCounted
 var customization: Resource
 var visual: Node3D
 var engine_audio: AudioStreamPlayer
@@ -17,6 +18,9 @@ var test_handbrake := false
 var test_nitro := false
 var nitro_active := false
 var collision_cooldown := 0.0
+var spawn_position := Vector3(-2.7,0.04,850)
+var spawn_yaw := 0.0
+var road_checker: Callable
 var flame: MeshInstance3D
 
 func _ready() -> void:
@@ -51,8 +55,8 @@ func _ready() -> void:
 	reset_vehicle()
 
 func reset_vehicle() -> void:
-	position = Vector3(-2.7,0.04,850)
-	rotation = Vector3.ZERO
+	position = spawn_position
+	rotation = Vector3(0,spawn_yaw,0)
 	velocity = Vector3.ZERO
 	speed = 0
 	steering = 0
@@ -88,7 +92,8 @@ func _physics_process(delta: float) -> void:
 		elif customization.vehicle_health>0: speed = maxf(-8.0,speed-3.5*delta)
 		else: speed = move_toward(speed,0,14*delta)
 	else: speed = move_toward(speed,0,(0.65+0.002*speed*speed)*delta)
-	if absf(position.x)>6: speed = move_toward(speed,0,3.0*delta)
+	var off_road: bool = absf(position.x)>6 if road_checker.is_null() else not road_checker.call(position)
+	if off_road: speed = move_toward(speed,0,3.0*delta)
 	steering = move_toward(steering,turn*deg_to_rad(28)*lerpf(1.0,0.25,clampf(absf(speed)/35.0,0,1)),delta*1.8)
 	rotation.y -= speed/2.45*tan(steering)*delta
 	var forward := -global_basis.z
@@ -124,10 +129,9 @@ func apply_impact(impact_speed: float) -> void:
 	visual.apply_customization(customization)
 	vitals_changed.emit()
 
-func service() -> bool:
+func service(account: String = "bank") -> bool:
 	if absf(speed)>0.5: return false
-	customization.vehicle_health = 100.0
-	customization.nitro_charge = 100.0
+	if not preload("res://scripts/economy/vehicle_service.gd").repair(economy,customization,account): return false
 	visual.apply_customization(customization)
 	vitals_changed.emit()
 	return true

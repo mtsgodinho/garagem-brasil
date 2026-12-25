@@ -122,6 +122,28 @@ Não substituir imagens antigas: criar arquivos numerados para cada novo marco.
 
 | 107 | 30/10/2026 | oficina fotografada pelo jogo exportado, personalização vermelha de teste | Linux release / 0.10.0 | [Imagem](imagens/107-oficina-foto-no-jogo-exportado.png) |
 
+| 108 | 25/12/2026 | menu mundo aberto | Captura Linux / prévia 0.12.0 | [Imagem](imagens/108-menu-mundo-aberto.png) |
+| 109 | 25/12/2026 | primeiro bairro aurora | Captura Linux / prévia 0.12.0 | [Imagem](imagens/109-primeiro-bairro-aurora.png) |
+| 110 | 25/12/2026 | mapa do bairro | Captura Linux / prévia 0.12.0 | [Imagem](imagens/110-mapa-do-bairro.png) |
+| 111 | 25/12/2026 | trabalhos legais e ilegais | Captura Linux / prévia 0.12.0 | [Imagem](imagens/111-trabalhos-legais-e-ilegais.png) |
+| 112 | 25/12/2026 | banco carteira e pix | Captura Linux / prévia 0.12.0 | [Imagem](imagens/112-banco-carteira-e-pix.png) |
+| 113 | 25/12/2026 | loja de preparacao e nitro | Captura Linux / prévia 0.12.0 | [Imagem](imagens/113-loja-de-preparacao-e-nitro.png) |
+| 114 | 25/12/2026 | lixeira com sacos de lixo | Captura Linux / prévia 0.12.0 | [Imagem](imagens/114-lixeira-com-sacos-de-lixo.png) |
+| 115 | 25/12/2026 | lixeira esvaziada apos coleta | Captura Linux / prévia 0.12.0 | [Imagem](imagens/115-lixeira-esvaziada-apos-coleta.png) |
+| 116 | 25/12/2026 | motorista busca passageiro | Captura Linux / prévia 0.12.0 | [Imagem](imagens/116-motorista-busca-passageiro.png) |
+| 117 | 25/12/2026 | passageiro embarcado | Captura Linux / prévia 0.12.0 | [Imagem](imagens/117-passageiro-embarcado.png) |
+| 118 | 25/12/2026 | viagem concluida pagamento no banco | Captura Linux / prévia 0.12.0 | [Imagem](imagens/118-viagem-concluida-pagamento-no-banco.png) |
+| 119 | 25/12/2026 | corrida contagem de largada | Captura Linux / prévia 0.12.0 | [Imagem](imagens/119-corrida-contagem-de-largada.png) |
+| 120 | 25/12/2026 | corrida largada vai | Captura Linux / prévia 0.12.0 | [Imagem](imagens/120-corrida-largada-vai.png) |
+| 121 | 25/12/2026 | resultado corrida premio e recorde | Captura Linux / prévia 0.12.0 | [Imagem](imagens/121-resultado-corrida-premio-e-recorde.png) |
+| 122 | 25/12/2026 | extrato premios e inscricao | Captura Linux / prévia 0.12.0 | [Imagem](imagens/122-extrato-premios-e-inscricao.png) |
+| 123 | 25/12/2026 | retorno oficina perfil preservado | Captura Linux / prévia 0.12.0 | [Imagem](imagens/123-retorno-oficina-perfil-preservado.png) |
+
+| 124 | 25/12/2026 | bairro aurora intersecoes e predios | Captura Linux / revisão 0.12.0 | [Imagem](imagens/124-bairro-aurora-intersecoes-e-predios.png) |
+| 125 | 25/12/2026 | coleta sacos no carro de apoio | Captura Linux / revisão 0.12.0 | [Imagem](imagens/125-coleta-sacos-no-carro-de-apoio.png) |
+| 126 | 25/12/2026 | banco saldos e pix final | Captura Linux / revisão 0.12.0 | [Imagem](imagens/126-banco-saldos-e-pix-final.png) |
+| 127 | 25/12/2026 | centro do bairro mapa final | Captura Linux / revisão 0.12.0 | [Imagem](imagens/127-centro-do-bairro-mapa-final.png) |
+
 ## Registro relatado pelo usuário
 
 Em 30/10/2026, o usuário enviou no chat uma captura mostrando a primeira execução no Windows, antes da correção das faces laterais. A imagem permanece no histórico da conversa; o arquivo original não está disponível no sistema de arquivos deste ambiente e não foi incluído nesta pasta. Não confundir a captura Linux acima com a captura Windows do usuário.
@@ -177,4 +199,10 @@ O usuário mostrou o modo foto na pista no Windows e definiu objetivo futuro de 
 
 O registro 107 foi gravado pelo modo foto da versão Linux exportada, durante o teste do executável, com cor e rodas de teste.
 
-**Total arquivado: 107 capturas.**
+**Total arquivado: 127 capturas.**
+
+## Bairro Aurora — primeira prévia 0.12.0
+
+Registros 108–123: menu/cidade, mapa, trabalhos, banco e loja, lixeira cheia/esvaziada, passageiro e pagamento, largada e resultado, extrato e retorno à oficina. Capturas reais Godot/OpenGL no Linux. A sequência de resultado da corrida usa posições/tempos preparados para inspecionar a interface; não documenta uma volta conduzida por um jogador. Abertura da versão 0.10.0 no Windows foi confirmada pela captura enviada pelo usuário em 25/12/2026; o arquivo original permanece no chat, sem cópia local disponível. As prévias mantêm o primeiro traçado dos meios-fios; a passagem pelas interseções foi refinada em seguida.
+
+Registros 124–127 preservam o refinamento das interseções, prédios, transporte de sacos na coleta leve e saldos na tela do banco.

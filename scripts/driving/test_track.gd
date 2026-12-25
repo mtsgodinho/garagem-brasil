@@ -5,6 +5,7 @@ const Driver = preload("res://scripts/driving/vehicle_driver.gd")
 signal vitals_changed
 signal garage_requested
 signal photo_requested
+var profile: RefCounted
 var customization: Resource
 var driver: CharacterBody3D
 var camera: Camera3D
@@ -117,6 +118,7 @@ func _ready() -> void:
 	add_child(sign)
 	driver = Driver.new()
 	driver.customization = customization
+	driver.economy = profile
 	add_child(driver)
 	driver.vitals_changed.connect(func() -> void: vitals_changed.emit())
 	camera = Camera3D.new()
