@@ -64,13 +64,23 @@ func reset_vehicle() -> void:
 	nitro_active = false
 	if flame != null: flame.hide()
 
+func driving_key(primary: int, alternate: int) -> bool:
+	return Input.is_physical_key_pressed(primary) or Input.is_physical_key_pressed(alternate)
+
+func _input(event: InputEvent) -> void:
+	if not controls_enabled or not event is InputEventKey: return
+	var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+	if key in [KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT]:
+		# O polling físico ainda recebe as teclas; GUI/câmeras não recebem a navegação.
+		get_viewport().set_input_as_handled()
+
 func _physics_process(delta: float) -> void:
 	if not controls_enabled:
 		return
 	collision_cooldown = maxf(0,collision_cooldown-delta)
-	var accel := test_accelerate if manual_controls else Input.is_physical_key_pressed(KEY_W)
-	var brake := test_brake if manual_controls else Input.is_physical_key_pressed(KEY_S)
-	var turn := test_turn if manual_controls else float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A))
+	var accel := test_accelerate if manual_controls else driving_key(KEY_W,KEY_UP)
+	var brake := test_brake if manual_controls else driving_key(KEY_S,KEY_DOWN)
+	var turn := test_turn if manual_controls else float(driving_key(KEY_D,KEY_RIGHT))-float(driving_key(KEY_A,KEY_LEFT))
 	var handbrake := test_handbrake if manual_controls else Input.is_physical_key_pressed(KEY_SPACE)
 	var boost := test_nitro if manual_controls else Input.is_physical_key_pressed(KEY_SHIFT)
 	if customization.vehicle_health <= 0: accel = false

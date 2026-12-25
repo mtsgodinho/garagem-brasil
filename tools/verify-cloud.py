@@ -12,7 +12,7 @@ fixture = Path(tempfile.mkdtemp(prefix='process-', dir=RUNTIME))
 
 def run(script, *args):
     command = [str(ROOT / 'tools/godot-cloud.sh'), '--headless']
-    if script == 'tests/economy_city.gd': command += ['--fixed-fps', '60']
+    if script in ['tests/economy_city.gd','tests/driving_keys.gd']: command += ['--fixed-fps', '60']
     command += ['--script', script]
     if args:
         command += ['--', *args]
@@ -22,7 +22,7 @@ def run(script, *args):
     if result.returncode or re.search(r'(?m)^(SCRIPT ERROR:|ERROR:)', result.stdout):
         raise SystemExit(f'FAILED: {script} {args} (exit={result.returncode})')
 
-for script in ('tests/smoke.gd', 'tests/customization.gd', 'tests/persistence.gd', 'tests/accessories.gd', 'tests/visual_model.gd', 'tests/exterior.gd', 'tests/driving.gd', 'tests/sound_and_low.gd', 'tests/menu_settings.gd', 'tests/mechanics_workshop.gd', 'tests/economy_city.gd'):
+for script in ('tests/smoke.gd', 'tests/customization.gd', 'tests/persistence.gd', 'tests/accessories.gd', 'tests/visual_model.gd', 'tests/exterior.gd', 'tests/driving.gd', 'tests/sound_and_low.gd', 'tests/menu_settings.gd', 'tests/mechanics_workshop.gd', 'tests/economy_city.gd', 'tests/driving_keys.gd'):
     run(script)
 path = str(fixture / 'customization.json')
 for mode in ('write', 'read', 'exit', 'read-exit'):

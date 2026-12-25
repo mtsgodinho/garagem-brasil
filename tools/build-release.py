@@ -50,7 +50,8 @@ L abre loja; compre/instale junto a oficina. M amplia o mapa.
 Lixeiro: recolha as seis lixeiras e descarregue na reciclagem para receber.
 
 CONTROLES
-W acelera, S freia/re, A/D viram, Espaco freio de mao, SHIFT nitro instalado.
+W ou seta para cima acelera, S ou seta para baixo freia/re.
+A/D ou setas esquerda/direita viram, Espaco freio de mao, SHIFT nitro instalado.
 E interage parado, C alterna camera, ESC pausa, P modo foto, F12 fotografa.
 R chama guincho e encerra servico/corrida; motor zerado recebe assistencia basica 35%.
 Reparo e recarga completos sao pagos. Corrida de rua custa R$ 200 e paga R$ 900.

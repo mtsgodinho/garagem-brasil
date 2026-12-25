@@ -152,7 +152,7 @@ func build_ui() -> void:
 		button.pressed.connect(spec[1])
 		row.add_child(button)
 	var info := Label.new()
-	info.text = "W: acelerar • S: frear/ré • A/D: virar • Espaço: freio de mão\nSHIFT: nitro • C: câmera • ESC: menu • P: foto • R: reposicionar"
+	info.text = "W/↑: acelerar • S/↓: frear/ré • A/← e D/→: virar • Espaço: freio de mão\nSHIFT: nitro • C: câmera • ESC: menu • P: foto • R: reposicionar"
 	info.position = Vector2(24,64)
 	root.add_child(info)
 	message_label = Label.new()

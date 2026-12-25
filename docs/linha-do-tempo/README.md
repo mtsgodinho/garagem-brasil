@@ -146,6 +146,9 @@ Não substituir imagens antigas: criar arquivos numerados para cada novo marco.
 
 | 128 | 25/12/2026 | foto da garagem gravada pelo executável exportado | Linux release / 0.12.0 | [Imagem](imagens/128-foto-do-executavel-exportado-012.png) |
 
+| 129 | 25/12/2026 | cidade setas e wasd | Captura Linux / 0.12.1, teclas sintéticas | [Imagem](imagens/129-cidade-setas-e-wasd.png) |
+| 130 | 25/12/2026 | pista setas e wasd | Captura Linux / 0.12.1, teclas sintéticas | [Imagem](imagens/130-pista-setas-e-wasd.png) |
+
 ## Registro relatado pelo usuário
 
 Em 30/10/2026, o usuário enviou no chat uma captura mostrando a primeira execução no Windows, antes da correção das faces laterais. A imagem permanece no histórico da conversa; o arquivo original não está disponível no sistema de arquivos deste ambiente e não foi incluído nesta pasta. Não confundir a captura Linux acima com a captura Windows do usuário.
@@ -201,7 +204,7 @@ O usuário mostrou o modo foto na pista no Windows e definiu objetivo futuro de 
 
 O registro 107 foi gravado pelo modo foto da versão Linux exportada, durante o teste do executável, com cor e rodas de teste.
 
-**Total arquivado: 128 capturas.**
+**Total arquivado: 130 capturas.**
 
 ## Bairro Aurora — primeira prévia 0.12.0
 
@@ -210,3 +213,5 @@ Registros 108–123: menu/cidade, mapa, trabalhos, banco e loja, lixeira cheia/e
 Registros 124–127 preservam o refinamento das interseções, prédios, transporte de sacos na coleta leve e saldos na tela do banco.
 
 Registro 128: PNG real do modo foto no executável Linux exportado 0.12.0, com pintura/rodas de teste. O teste headless do mesmo exportado validou cidade, movimento, entrega com pagamento salvo e retorno; o teste OpenGL validou pista, personalização, retorno e fotografia.
+
+Registros 129–130: direção com ↑ e → enviadas como InputEventKey no Godot, demonstrando as instruções de WASD/setas atualizadas na cidade e na pista. Capturas reais Linux/OpenGL, sem alegar teste no teclado Windows do usuário.

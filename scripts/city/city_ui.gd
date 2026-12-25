@@ -102,7 +102,7 @@ func _ready() -> void:
 	status.position = Vector2(24,550)
 	status.custom_minimum_size = Vector2(950,50)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var controls := label(root,"W/S: acelerar / frear / ré • A/D: virar • Espaço: freio • SHIFT: nitro\nE: interagir parado • M: mapa • C: câmera • ESC: pausa • R: guincho básico",16)
+	var controls := label(root,"W/↑: acelerar • S/↓: frear/ré • A/← e D/→: virar • Espaço: freio • SHIFT: nitro\nE: interagir parado • M: mapa • C: câmera • ESC: pausa • R: guincho básico",16)
 	controls.position = Vector2(24,654)
 	countdown = label(root,"",80)
 	countdown.position = Vector2(520,280)
@@ -245,7 +245,7 @@ func build_shop() -> void:
 	label(content,"Pintura e acessórios visuais continuam livres no estúdio.\nA preparação e o nitro agora exigem peças possuídas.",16)
 func build_help() -> void:
 	panel_title.text = "BAIRRO AURORA / PAUSA"
-	label(content,"W/S: acelerar, frear e dar ré\nA/D: direção • Espaço: freio de mão\nSHIFT: nitro instalado\nE: interagir parado, perto do marcador\nJ: empregos • B: banco/PIX • L: loja\nM: ampliar mapa • C: câmera • P: foto\nR: guincho (encerra serviço e corrida)\nESC: pausa e retorno\n\nPainéis e modo foto congelam prazos e corrida.\nA polícia patrulha: atenção sobe com missões ilícitas.\nParado perto da viatura, uma abordagem cobra multa\ne encerra o serviço. Afaste-se para a atenção cair.\n\nSaldo, inventário e recorde ficam salvos.\nO serviço atual é encerrado ao voltar à oficina.\nEsta versão usa interações no carro, sem caminhada.",17)
+	label(content,"W ou ↑: acelerar • S ou ↓: frear/ré\nA/D ou ←/→: direção • Espaço: freio de mão\nSHIFT: nitro instalado\nE: interagir parado, perto do marcador\nJ: empregos • B: banco/PIX • L: loja\nM: ampliar mapa • C: câmera • P: foto\nR: guincho (encerra serviço e corrida)\nESC: pausa e retorno\n\nPainéis e modo foto congelam prazos e corrida.\nA polícia patrulha: atenção sobe com missões ilícitas.\nParado perto da viatura, uma abordagem cobra multa\ne encerra o serviço. Afaste-se para a atenção cair.\n\nSaldo, inventário e recorde ficam salvos.\nO serviço atual é encerrado ao voltar à oficina.\nEsta versão usa interações no carro, sem caminhada.",17)
 	button(content,"Continuar",close)
 	button(content,"Guincho para a oficina",func(): city.rescue(); close())
 	button(content,"Voltar à oficina (encerra serviço)",city.ask_garage)

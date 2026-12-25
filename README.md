@@ -1,17 +1,21 @@
 # Garagem Brasil
 
-Protótipo 0.12.0 em **Godot 4.6.3 / GDScript**, renderer **Compatibility**.
+Protótipo 0.12.1 em **Godot 4.6.3 / GDScript**, renderer **Compatibility**.
 A garagem e a personalização foram aprovadas pelo usuário no Windows. O usuário confirmou o salvamento e pediu mais semelhança com fotos reais. Esta entrega adiciona **oficina equipada, preparação do motor, nitro, danos, reparo, menu e configurações**, preservando personalizações e saves. O objetivo futuro é correr pela cidade e comprar peças com prêmios das corridas.
 
 ## Jogar no Windows
 
-1. Na pasta [releases](releases/), baixe **GaragemBrasil-0.12.0-Windows-x64.zip**.
+1. Na pasta [releases](releases/), baixe **GaragemBrasil-0.12.1-Windows-x64.zip**.
 2. Extraia o ZIP inteiro e abra **GaragemBrasil.exe**. Não precisa instalar Godot ou Blender.
 3. Escolha **Jogar • mundo aberto** para entrar no Bairro Aurora, **Garagem • personalizar** para ver a oficina ou **Pista de testes** para treino livre.
 
 Exportação x64 com recursos embutidos, sem assinatura digital. O pacote foi gerado no Linux; sua execução no Windows ainda precisa do teste do usuário. A versão Linux exportada é usada nos testes locais. Não apagar saves ao atualizar.
 
 Para editar o projeto, instale [Godot 4.6.3 Standard](https://godotengine.org/download/archive/4.6.3-stable/), extraia o código-fonte, importe **project.godot** e pressione **F5**. **F6** com `garage.tscn` abre a garagem diretamente.
+
+## Atualização 0.12.1 — dirigir com setas
+
+Cidade e pista de testes aceitam **WASD ou setas**: W/↑ acelera, S/↓ freia e dá ré, A/← vira à esquerda e D/→ à direita. Durante a direção, as setas ficam reservadas ao carro; não navegam na interface nem alteram a câmera. Em painéis/pausa o carro continua bloqueado e a interface pode usar as setas normalmente. Os saves permanecem compatíveis com a 0.12.0.
 
 ## Novidade 0.12.0 — Bairro Aurora, economia e empregos
 

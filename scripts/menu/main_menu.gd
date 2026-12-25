@@ -48,7 +48,7 @@ func build_menu() -> void:
 	title.add_theme_font_size_override("font_size",42)
 	column.add_child(title)
 	var subtitle := Label.new()
-	subtitle.text = "PROTÓTIPO 0.12.0 • GOL G3\nMonte seu carro. Viva o bairro."
+	subtitle.text = "PROTÓTIPO 0.12.1 • GOL G3\nMonte seu carro. Viva o bairro."
 	column.add_child(subtitle)
 	for spec in [["Jogar • mundo aberto",play_city],["Pista de testes",play],["Garagem • personalizar",open_garage],["Configurações",func() -> void: options.open()],["Sair",func() -> void: garage.request_exit()]]:
 		var button := Button.new()

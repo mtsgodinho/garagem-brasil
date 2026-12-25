@@ -47,3 +47,9 @@ Missões ativas, posição, passageiros e lixo são estado da sessão; voltar à
 A inspeção OpenGL foi concluída e o pacote Windows 0.12.0 foi gerado. O executável Linux exportado passou em testes de cidade, movimento, serviço/pagamento salvo e retorno, além de fotografia em OpenGL. O ZIP Windows passou em integridade ZIP/SHA-256 e estrutura PE x64 com recursos embutidos. Execução e aceitação no Windows continuam pendentes do teste do usuário.
 
 Uma premiação pendente por falha de armazenamento deve ser resolvida pela opção de tentar gravar novamente antes de encerrar a sessão. Atividades da sessão não são retomadas ao reabrir; esse é um ponto para evoluir na revisão de recuperação após falha.
+
+## Patch 0.12.1 — setas e WASD
+
+O controlador compartilhado aceita W/↑, S/↓, A/← e D/→. Teclas do mesmo lado são combinadas com OR; não somam direção. Com controls_enabled, os eventos de seta são consumidos em _input antes da GUI e de entradas não tratadas; o estado físico continua disponível à condução. Quando pausado ou em painel/foto, o carro não recebe comandos e a GUI permanece utilizável. Instruções atualizadas no HUD e ajuda da cidade e no HUD da pista.
+
+`tests/driving_keys.gd` tem 30 verificações com InputEventKey real, incluindo campo GUI com foco, movimento com setas sem WASD, coexistência de teclas, pausa e foto nos dois ambientes. Saves e regras da economia permanecem nos mesmos formatos.
